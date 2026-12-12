@@ -1,20 +1,20 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        int m = operations.size();
-        map<int, int> mp;
+        vector<int> pos(1000001, -1);
 
-        for(int i = 0; i<nums.size(); i++){
-            mp[nums[i]] = i;
+        for (int i = 0; i < (int)nums.size(); i++) {
+            pos[nums[i]] = i;
         }
 
-        for(auto pr: operations){
+        for (const auto& pr : operations) {
             int a = pr[0];
             int b = pr[1];
+            int idx = pos[a];
 
-            // replace(nums.begin(), nums.end(), a, b);
-            nums[mp[a]] = b;
-            mp[b] = mp[a];        
+            nums[idx] = b;
+            pos[b] = idx;
+            pos[a] = -1;
         }
 
         return nums;
